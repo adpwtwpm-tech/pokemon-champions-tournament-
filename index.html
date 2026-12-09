@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pokémon Champions 大会運営</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#17243a;background:#f3f6fb}
+*{box-sizing:border-box}body{margin:0}.hero{background:#172d4c;color:white;padding:24px 18px}
+.hero small{letter-spacing:.14em;color:#c9d8ec}.hero h1{font-size:22px;margin:8px 0}.wrap{max-width:900px;margin:auto;padding:16px}
+.card{background:white;border:1px solid #dce4ef;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #142b4810}
+h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:8px 0}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}
+input,select,button{font:inherit}input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;background:white}
+button{border:0;border-radius:10px;padding:11px 14px;background:#245b9b;color:white;font-weight:700;cursor:pointer}
+button.secondary{background:#e8eef6;color:#20334d}button.danger{background:#a33b3b}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tabs button{flex:1;min-width:90px}
+.muted{color:#66758b;font-size:13px}.notice{padding:10px 12px;border-radius:10px;background:#eef5ff;color:#1d4c80;margin:10px 0}
+.error{background:#fff0f0;color:#922}.good{background:#effaf2;color:#176334}
+.hidden{display:none!important}.pill{display:inline-block;border-radius:99px;padding:3px 9px;background:#edf2f8;font-size:12px}
+.match{border:1px solid #dce4ef;border-radius:12px;padding:12px;margin:9px 0}
+.matchtop{display:flex;justify-content:space-between;gap:8px;align-items:center}.versus{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;font-weight:700}
+.versus span{flex:1}.versus span:last-child{text-align:right}.rank{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8edf4;padding:10px 2px}
+small.help{display:block;color:#66758b;line-height:1.5;margin-top:6px}
+footer{color:#69788c;font-size:12px;text-align:center;padding:20px}
+@media(min-width:650px){.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+</style>
+</head>
+<body>
+<header class="hero"><small>TOURNAMENT MANAGEMENT</small><h1>Pokémon Champions 大会運営</h1><div>大会作成・参加・対戦報告・順位確認</div></header>
+<main class="wrap">
+<section class="card" id="configCard">
+<h2>① Firebase接続設定</h2>
+<p class="muted">Firebase ConsoleのWebアプリ設定に表示された値を入力してください。秘密鍵やサービスアカウントJSONは入力しないでください。</p>
+<div class="grid">
+<div><label>apiKey</label><input id="apiKey" autocomplete="off"></div>
+<div><label>authDomain</label><input id="authDomain" autocomplete="off"></div>
+<div><label>databaseURL</label><input id="databaseURL" autocomplete="off" placeholder="https://....firebasedatabase.app"></div>
+<div><label>projectId</label><input id="projectId" autocomplete="off"></div>
+<div><label>appId</label><input id="appId" autocomplete="off"></div>
+<div><label>messagingSenderId（任意）</label><input id="messagingSenderId" autocomplete="off"></div>
+</div>
+<div class="row" style="margin-top:12px"><button id="connectBtn">Firebaseに接続</button><button class="secondary" id="forgetBtn">この端末の設定を消去</button></div>
+<div id="configMsg" class="notice">未接続です。設定を入力して接続してください。</div>
+<small class="help">この試作版は匿名認証を使います。匿名アカウントは端末・ブラウザのデータを消すと復旧できない場合があります。</small>
+</section>
+
+<section id="appArea" class="hidden">
+<div class="card">
+<div class="row" style="align-items:center"><div><h2 style="margin:0">② 大会に参加</h2><div class="muted" id="userStatus"></div></div><button class="secondary" id="signOutBtn">接続解除</button></div>
+<label>大会コード</label><input id="joinCode" placeholder="例：AB12CD" maxlength="8">
+<div class="row" style="margin-top:8px"><button id="joinBtn">コードで参加</button></div>
+</div>
+
+<div class="card">
+<h2>③ 新しい大会を作成</h2>
+<label>大会名</label><input id="eventName" value="ポケモンチャンピオンズ大会" maxlength="60">
+<label>自分の表示名（本名は使わないでください）</label><input id="displayName" placeholder="ゲーム内の名前など" maxlength="20">
+<label>大会形式</label><select id="format"><option value="league">総当たりリーグ</option><option value="tournament">トーナメント</option></select>
+<button id="createBtn" style="margin-top:10px">大会を作成して参加コードを発行</button>
+</div>
+
+<div class="card hidden" id="currentCard">
+<div class="row" style="align-items:center"><div><h2 id="currentName">大会</h2><div class="muted" id="currentMeta"></div></div><span class="pill" id="rolePill">参加者</span></div>
+<div class="notice">参加コード：<strong id="currentCode"></strong>　<button class="secondary" id="copyCodeBtn" style="padding:5px 9px">コピー</button></div>
+<div class="tabs"><button class="secondary" data-tab="matches">対戦表</button><button class="secondary" data-tab="ranking">順位</button><button class="secondary" data-tab="players">参加者</button></div>
+<div id="matchesPane"></div><div id="rankingPane" class="hidden"></div><div id="playersPane" class="hidden"></div>
+</div>
+</section>
+<footer>大会参加にはインターネット接続が必要です。ニックネームのみを登録し、個人情報は入力しないでください。</footer>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase, ref, set, get, push, update, onValue, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const $=id=>document.getElementById(id);
+let app,auth,db,uid,currentId=null,currentData=null,stopListen=null,activeTab="matches";
+const cfgFields=["apiKey","authDomain","databaseURL","projectId","appId","messagingSenderId"];
+function message(id,text,bad=false){const el=$(id);el.textContent=text;el.className="notice"+(bad?" error":" good")}
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function code(){return Math.random().toString(36).slice(2,8).toUpperCase()}
+function nameFor(id){return currentData?.players?.[id]?.name||"未確定"}
+function matchesFor(data){
+ const players=Object.entries(data.players||{}).sort((a,b)=>(a[1].joinedAt||0)-(b[1].joinedAt||0));
+ const reports=data.reports||{}, approvals=data.approvals||{};
+ const confirmed={};
+ for(const [mid,byUid] of Object.entries(reports)){
+   const entries=Object.entries(byUid||{});
+   for(const [reporter,r] of entries){
+     const otherApproved=Object.keys(approvals[mid]||{}).some(x=>x!==reporter && approvals[mid][x]===true);
+     if(otherApproved){confirmed[mid]=r.winnerUid;break;}
+   }
+ }
+ if(data.format==="league"){
+   const out=[];
+   for(let i=0;i<players.length;i++)for(let j=i+1;j<players.length;j++){
+     const [a]=players[i],[b]=players[j],mid="l_"+[a,b].sort().join("_");
+     out.push({id:mid,a,b,winner:confirmed[mid]||null,report:reports[mid]||{}});
+   }
+   return out;
+ }
+ // Single-elimination bracket. Each later round is derived from confirmed results.
+ let slots=players.map(x=>x[0]);let size=1;while(size<slots.length)size*=2;while(slots.length<size)slots.push(null);
+ let round=1,out=[];
+ while(slots.length>1){
+   const next=[];
+   for(let i=0;i<slots.length;i+=2){
+     const a=slots[i],b=slots[i+1],mid=`r${round}m${i/2+1}`;
+     if(a&&b){
+       const winner=confirmed[mid]||null;
+       out.push({id:mid,a,b,winner,report:reports[mid]||{},round});
+       next.push(winner);
+     }else{
+       const w=a||b||null;next.push(w);
+       if(w)out.push({id:mid,a,b,winner:w,bye:true,round});
+     }
+   }
+   slots=next;round++;
+   if(round>12)break;
+ }
+ return out;
+}
+function standings(data){
+ const rows=Object.entries(data.players||{}).map(([id,p])=>({id,name:p.name,w:0,l:0,points:0}));
+ const by=Object.fromEntries(rows.map(x=>[x.id,x]));
+ if(data.format==="league"){
+   for(const m of matchesFor(data)){if(m.winner&&by[m.winner]){by[m.winner].w++;by[m.winner].points+=3;const loser=m.a===m.winner?m.b:m.a;if(by[loser])by[loser].l++;}}
+ }else{
+   for(const m of matchesFor(data)){if(m.winner&&by[m.winner]){by[m.winner].w++;by[m.winner].points+=3;const loser=m.a===m.winner?m.b:m.a;if(loser&&by[loser])by[loser].l++;}}
+ }
+ return rows.sort((a,b)=>b.points-a.points||b.w-a.w||a.name.localeCompare(b.name));
+}
+function render(){
+ if(!currentData)return;
+ $("currentCard").classList.remove("hidden");
+ $("currentName").textContent=currentData.name||"大会";
+ $("currentMeta").textContent=(currentData.format==="league"?"総当たりリーグ":"トーナメント")+" ・ "+Object.keys(currentData.players||{}).length+"人参加";
+ $("currentCode").textContent=currentData.code;
+ $("rolePill").textContent=currentData.ownerUid===uid?"主催者":"参加者";
+ const ms=matchesFor(currentData);
+ $("matchesPane").innerHTML=ms.length?ms.map(m=>{
+   if(m.bye)return `<div class="match"><div class="matchtop"><strong>第${m.round}ラウンド</strong><span class="pill">シード</span></div>${safe(nameFor(m.winner))} が次へ進出</div>`;
+   const reportEntries=Object.entries(m.report||{});
+   const report=reportEntries[0];
+   const approved=report&&Object.keys((currentData.approvals||{})[m.id]||{}).some(x=>x!==report[0]&&(currentData.approvals[m.id][x]===true));
+   const status=m.winner?"結果確定":report?(approved?"確認済み":"相手の確認待ち"):"未報告";
+   const canReport=(m.a===uid||m.b===uid)&&!m.winner;
+   const canApprove=report&&report[0]!==uid&&!approved&&!m.winner&&(m.a===uid||m.b===uid);
+   return `<div class="match"><div class="matchtop"><strong>${currentData.format==="league"?"対戦":"第"+m.round+"ラウンド"}</strong><span class="pill">${status}</span></div><div class="versus"><span>${safe(nameFor(m.a))}</span><b>VS</b><span>${safe(nameFor(m.b))}</span></div>${m.winner?`<div class="notice good">勝者：${safe(nameFor(m.winner))}</div>`:report?`<div class="notice">報告：${safe(nameFor(report[1].winnerUid))} の勝利</div>`:""}${canReport?`<label>勝者を報告</label><select id="winner-${m.id}"><option value="">選択してください</option><option value="${m.a}">${safe(nameFor(m.a))}</option><option value="${m.b}">${safe(nameFor(m.b))}</option></select><button data-report="${m.id}" style="margin-top:8px">結果を報告</button>`:""}${canApprove?`<button data-approve="${m.id}" class="secondary" style="margin-top:8px">相手の報告を承認</button>`:""}</div>`;
+ }).join(""):"<p class='muted'>参加者が2人以上になると対戦表が表示されます。</p>";
+ const rank=standings(currentData);
+ $("rankingPane").innerHTML=`<p class="muted">勝利3ポイント・敗北0ポイント。未確定の試合は集計されません。</p>`+rank.map((p,i)=>`<div class="rank"><strong>${i+1}位　${safe(p.name)}</strong><span>${p.points} pt　（${p.w}勝${p.l}敗）</span></div>`).join("");
+ const ps=Object.entries(currentData.players||{});
+ $("playersPane").innerHTML=ps.map(([id,p],i)=>`<div class="rank"><span>${i+1}. ${safe(p.name)}</span><span class="pill">${id===currentData.ownerUid?"主催者":"参加者"}</span></div>`).join("");
+ ["matches","ranking","players"].forEach(t=>$(t+"Pane").classList.toggle("hidden",activeTab!==t));
+}
+async function ensureAuth(){if(!auth.currentUser){await signInAnonymously(auth)}uid=auth.currentUser.uid;$("userStatus").textContent="匿名ログイン済み";}
+function listen(id){
+ if(stopListen)stopListen();
+ currentId=id;
+ stopListen=onValue(ref(db,`tournaments/${id}`),snap=>{currentData=snap.val();if(currentData)render();else message("configMsg","大会データを読み込めません。",true)},err=>message("configMsg","読み込みエラー："+err.message,true));
+}
+$("connectBtn").onclick=async()=>{
+ try{
+  const cfg={};for(const f of cfgFields)cfg[f]=$(f).value.trim();
+  if(!cfg.apiKey||!cfg.authDomain||!cfg.databaseURL||!cfg.projectId||!cfg.appId)throw Error("必須項目（apiKey、authDomain、databaseURL、projectId、appId）を入力してください。");
+  localStorage.setItem("pct_firebase_config",JSON.stringify(cfg));
+  app=initializeApp(cfg);auth=getAuth(app);db=getDatabase(app);await ensureAuth();
+  $("appArea").classList.remove("hidden");message("configMsg","Firebaseに接続しました。匿名ログイン済みです。");
+ }catch(e){message("configMsg",e.message,true)}
+};
+$("forgetBtn").onclick=()=>{localStorage.removeItem("pct_firebase_config");cfgFields.forEach(f=>$(f).value="");message("configMsg","この端末に保存した接続設定を消去しました。")}
+const saved=localStorage.getItem("pct_firebase_config");if(saved){try{const c=JSON.parse(saved);cfgFields.forEach(f=>$(f).value=c[f]||"")}catch{}}
+$("createBtn").onclick=async()=>{
+ try{
+  await ensureAuth();const name=$("eventName").value.trim(),player=$("displayName").value.trim();
+  if(!name||!player)throw Error("大会名と表示名を入力してください。");
+  const id=push(ref(db,"tournaments")).key,c=code(),format=$("format").value;
+  const data={name,code:c,format,ownerUid:uid,createdAt:Date.now(),players:{[uid]:{name:player,joinedAt:Date.now()}}};
+  await set(ref(db,`tournaments/${id}`),data);listen(id);
+ }catch(e){alert("大会を作成できませんでした："+e.message)}
+};
+$("joinBtn").onclick=async()=>{
+ try{
+  await ensureAuth();const c=$("joinCode").value.trim().toUpperCase(),player=$("displayName").value.trim();
+  if(!c||!player)throw Error("参加コードと表示名を入力してください。");
+  const q=query(ref(db,"tournaments"),orderByChild("code"),equalTo(c)),snap=await get(q);
+  if(!snap.exists())throw Error("大会が見つかりません。コードを確認してください。");
+  const [id,data]=Object.entries(snap.val())[0];
+  await set(ref(db,`tournaments/${id}/players/${uid}`),{name:player,joinedAt:Date.now()});listen(id);
+ }catch(e){alert("参加できませんでした："+e.message)}
+};
+$("matchesPane").addEventListener("click",async e=>{
+ const reportId=e.target.dataset.report,approveId=e.target.dataset.approve;
+ try{
+  if(reportId){const winner=$("winner-"+reportId).value;if(!winner)throw Error("勝者を選択してください。");await set(ref(db,`tournaments/${currentId}/reports/${reportId}/${uid}`),{winnerUid:winner,createdAt:Date.now()});}
+  if(approveId){await set(ref(db,`tournaments/${currentId}/approvals/${approveId}/${uid}`),true);}
+ }catch(err){alert("保存できませんでした："+err.message)}
+});
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;render()});
+$("copyCodeBtn").onclick=async()=>{try{await navigator.clipboard.writeText(currentData.code);alert("参加コードをコピーしました。")}catch{alert("参加コード："+currentData.code)}};
+$("signOutBtn").onclick=async()=>{if(stopListen)stopListen();currentId=null;currentData=null;$("currentCard").classList.add("hidden");await signOut(auth);uid=null;await ensureAuth();};
+</script>
+</body></html>
