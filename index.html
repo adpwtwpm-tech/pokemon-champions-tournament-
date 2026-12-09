@@ -65,7 +65,7 @@ footer{color:#69788c;font-size:12px;text-align:center;padding:20px}
 <script type="module">
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getDatabase, ref, set, get, push, update, onValue, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getDatabase, ref, set, get, push, update, onValue, query, orderByChild, equalTo, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 // Firebase設定：公開前にFirebase ConsoleのCDN設定から値を入れてください。
 // ここに入れるのはWebアプリ用の公開設定値です。秘密鍵やサービスアカウントJSONは絶対に入れないでください。
@@ -156,7 +156,10 @@ function render(){
  const rank=standings(currentData);
  $("rankingPane").innerHTML=`<p class="muted">勝利3ポイント・敗北0ポイント。未確定の試合は集計されません。</p>`+rank.map((p,i)=>`<div class="rank"><strong>${i+1}位　${safe(p.name)}</strong><span>${p.points} pt　（${p.w}勝${p.l}敗）</span></div>`).join("");
  const ps=Object.entries(currentData.players||{});
- $("playersPane").innerHTML=ps.map(([id,p],i)=>`<div class="rank"><span>${i+1}. ${safe(p.name)}</span><span class="pill">${id===currentData.ownerUid?"主催者":"参加者"}</span></div>`).join("");
+ $("playersPane").innerHTML=ps.map(([id,p],i)=>{
+ const canRemove=currentData.ownerUid===uid && id!==currentData.ownerUid;
+ return `<div class="rank"><span>${i+1}. ${safe(p.name)}</span><span class="pill">${id===currentData.ownerUid?"主催者":"参加者"}</span>${canRemove?`<button class="danger" data-remove-player="${id}">削除</button>`:""}</div>`;
+}).join("");
  ["matches","ranking","players"].forEach(t=>$(t+"Pane").classList.toggle("hidden",activeTab!==t));
 }
 async function ensureAuth(){if(!auth.currentUser){await signInAnonymously(auth)}uid=auth.currentUser.uid;$("userStatus").textContent="匿名ログイン済み";}
@@ -217,5 +220,28 @@ $("signOutBtn").onclick=()=>{
  currentData=null;
  $("currentCard").classList.add("hidden");
 };
+ $("playersPane").addEventListener("click", async e=>{
+ const targetUid=e.target.dataset.removePlayer;
+ if(!targetUid)return;
+
+ if(!currentData || currentData.ownerUid!==uid){
+  alert("主催者のみ操作できます。");
+  return;
+ }
+
+ if(targetUid===currentData.ownerUid){
+  alert("主催者は削除できません。");
+  return;
+ }
+
+ const targetName=currentData.players?.[targetUid]?.name||"この参加者";
+ if(!confirm(`${targetName} を参加者一覧から削除しますか？`))return;
+
+ try{
+  await remove(ref(db,`tournaments/${currentId}/players/${targetUid}`));
+ }catch(err){
+  alert("削除できませんでした："+err.message);
+ }
+});
 </script>
 </body></html>
