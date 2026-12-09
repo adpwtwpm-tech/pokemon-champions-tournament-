@@ -160,9 +160,13 @@ function render(){
  ["matches","ranking","players"].forEach(t=>$(t+"Pane").classList.toggle("hidden",activeTab!==t));
 }
 async function ensureAuth(){if(!auth.currentUser){await signInAnonymously(auth)}uid=auth.currentUser.uid;$("userStatus").textContent="匿名ログイン済み";}
+function saveCurrentTournament(id){
+ localStorage.setItem("lastTournamentId",id);
+}
 function listen(id){
  if(stopListen)stopListen();
  currentId=id;
+ saveCurrentTournament(id);
  stopListen=onValue(ref(db,`tournaments/${id}`),snap=>{currentData=snap.val();if(currentData)render();else message("configMsg","大会データを読み込めません。",true)},err=>message("configMsg","読み込みエラー："+err.message,true));
 }
 async function connectFirebase(){
@@ -172,6 +176,8 @@ async function connectFirebase(){
   if(missing.length)throw Error("Firebase設定がまだ登録されていません。主催者がindex.html内のfirebaseConfigを設定してください。");
   app=getApps().length?getApp():initializeApp(firebaseConfig);
   auth=getAuth(app);db=getDatabase(app);await ensureAuth();
+  const lastId=localStorage.getItem("lastTournamentId");
+  if(lastId) listen(lastId);
   $("appArea").classList.remove("hidden");message("configMsg","Firebaseに接続しました。大会に参加・作成できます。");
  }catch(e){message("configMsg","接続できませんでした："+e.message,true)}
 }
@@ -204,6 +210,12 @@ $("matchesPane").addEventListener("click",async e=>{
 });
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;render()});
 $("copyCodeBtn").onclick=async()=>{try{await navigator.clipboard.writeText(currentData.code);alert("参加コードをコピーしました。")}catch{alert("参加コード："+currentData.code)}};
-$("signOutBtn").onclick=async()=>{if(stopListen)stopListen();currentId=null;currentData=null;$("currentCard").classList.add("hidden");await signOut(auth);uid=null;await ensureAuth();};
+$("signOutBtn").onclick=()=>{
+ if(stopListen)stopListen();
+ stopListen=null;
+ currentId=null;
+ currentData=null;
+ $("currentCard").classList.add("hidden");
+};
 </script>
 </body></html>
