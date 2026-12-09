@@ -31,19 +31,10 @@ footer{color:#69788c;font-size:12px;text-align:center;padding:20px}
 <header class="hero"><small>TOURNAMENT MANAGEMENT</small><h1>Pokémon Champions 大会運営</h1><div>大会作成・参加・対戦報告・順位確認</div></header>
 <main class="wrap">
 <section class="card" id="configCard">
-<h2>① Firebase接続設定</h2>
-<p class="muted">Firebase ConsoleのWebアプリ設定に表示された値を入力してください。秘密鍵やサービスアカウントJSONは入力しないでください。</p>
-<div class="grid">
-<div><label>apiKey</label><input id="apiKey" autocomplete="off"></div>
-<div><label>authDomain</label><input id="authDomain" autocomplete="off"></div>
-<div><label>databaseURL</label><input id="databaseURL" autocomplete="off" placeholder="https://....firebasedatabase.app"></div>
-<div><label>projectId</label><input id="projectId" autocomplete="off"></div>
-<div><label>appId</label><input id="appId" autocomplete="off"></div>
-<div><label>messagingSenderId（任意）</label><input id="messagingSenderId" autocomplete="off"></div>
-</div>
-<div class="row" style="margin-top:12px"><button id="connectBtn">Firebaseに接続</button><button class="secondary" id="forgetBtn">この端末の設定を消去</button></div>
-<div id="configMsg" class="notice">未接続です。設定を入力して接続してください。</div>
-<small class="help">この試作版は匿名認証を使います。匿名アカウントは端末・ブラウザのデータを消すと復旧できない場合があります。</small>
+<h2>① Firebase接続</h2>
+<p class="muted">接続設定はサイトに組み込まれています。参加者が設定値を入力する必要はありません。</p>
+<div id="configMsg" class="notice">Firebaseに接続しています…</div>
+<small class="help">ニックネームのみを使用してください。本名や個人情報は入力しないでください。</small>
 </section>
 
 <section id="appArea" class="hidden">
@@ -71,13 +62,24 @@ footer{color:#69788c;font-size:12px;text-align:center;padding:20px}
 <footer>大会参加にはインターネット接続が必要です。ニックネームのみを登録し、個人情報は入力しないでください。</footer>
 </main>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getDatabase, ref, set, get, push, update, onValue, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
+// Firebase設定：公開前にFirebase ConsoleのCDN設定から値を入れてください。
+// ここに入れるのはWebアプリ用の公開設定値です。秘密鍵やサービスアカウントJSONは絶対に入れないでください。
+const firebaseConfig = {
+  apiKey: "ここにapiKey",
+  authDomain: "ここにauthDomain",
+  databaseURL: "ここにdatabaseURL",
+  projectId: "ここにprojectId",
+  appId: "ここにappId",
+  messagingSenderId: "ここにmessagingSenderId"
+};
+
 const $=id=>document.getElementById(id);
 let app,auth,db,uid,currentId=null,currentData=null,stopListen=null,activeTab="matches";
-const cfgFields=["apiKey","authDomain","databaseURL","projectId","appId","messagingSenderId"];
+
 function message(id,text,bad=false){const el=$(id);el.textContent=text;el.className="notice"+(bad?" error":" good")}
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function code(){return Math.random().toString(36).slice(2,8).toUpperCase()}
@@ -162,17 +164,17 @@ function listen(id){
  currentId=id;
  stopListen=onValue(ref(db,`tournaments/${id}`),snap=>{currentData=snap.val();if(currentData)render();else message("configMsg","大会データを読み込めません。",true)},err=>message("configMsg","読み込みエラー："+err.message,true));
 }
-$("connectBtn").onclick=async()=>{
+async function connectFirebase(){
  try{
-  const cfg={};for(const f of cfgFields)cfg[f]=$(f).value.trim();
-  if(!cfg.apiKey||!cfg.authDomain||!cfg.databaseURL||!cfg.projectId||!cfg.appId)throw Error("必須項目（apiKey、authDomain、databaseURL、projectId、appId）を入力してください。");
-  localStorage.setItem("pct_firebase_config",JSON.stringify(cfg));
-  app=initializeApp(cfg);auth=getAuth(app);db=getDatabase(app);await ensureAuth();
-  $("appArea").classList.remove("hidden");message("configMsg","Firebaseに接続しました。匿名ログイン済みです。");
- }catch(e){message("configMsg",e.message,true)}
-};
-$("forgetBtn").onclick=()=>{localStorage.removeItem("pct_firebase_config");cfgFields.forEach(f=>$(f).value="");message("configMsg","この端末に保存した接続設定を消去しました。")}
-const saved=localStorage.getItem("pct_firebase_config");if(saved){try{const c=JSON.parse(saved);cfgFields.forEach(f=>$(f).value=c[f]||"")}catch{}}
+  const required=["apiKey","authDomain","databaseURL","projectId","appId"];
+  const missing=required.filter(k=>!firebaseConfig[k]||firebaseConfig[k].startsWith("ここに"));
+  if(missing.length)throw Error("Firebase設定がまだ登録されていません。主催者がindex.html内のfirebaseConfigを設定してください。");
+  app=getApps().length?getApp():initializeApp(firebaseConfig);
+  auth=getAuth(app);db=getDatabase(app);await ensureAuth();
+  $("appArea").classList.remove("hidden");message("configMsg","Firebaseに接続しました。大会に参加・作成できます。");
+ }catch(e){message("configMsg","接続できませんでした："+e.message,true)}
+}
+connectFirebase();
 $("createBtn").onclick=async()=>{
  try{
   await ensureAuth();const name=$("eventName").value.trim(),player=$("displayName").value.trim();
