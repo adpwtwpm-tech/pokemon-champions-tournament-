@@ -41,6 +41,7 @@ footer{color:#69788c;font-size:12px;text-align:center;padding:20px}
 <div class="card">
 <div class="row" style="align-items:center"><div><h2 style="margin:0">② 大会に参加</h2><div class="muted" id="userStatus"></div></div><button class="secondary" id="signOutBtn">接続解除</button></div>
 <label>大会コード</label><input id="joinCode" placeholder="例：AB12CD" maxlength="8">
+<label>参加者の表示名（ニックネーム）</label><input id="joinDisplayName" placeholder="ゲーム内の名前など" maxlength="20">
 <div class="row" style="margin-top:8px"><button id="joinBtn">コードで参加</button></div>
 </div>
 
@@ -186,7 +187,7 @@ $("createBtn").onclick=async()=>{
 };
 $("joinBtn").onclick=async()=>{
  try{
-  await ensureAuth();const c=$("joinCode").value.trim().toUpperCase(),player=$("displayName").value.trim();
+  await ensureAuth();const c=$("joinCode").value.trim().toUpperCase(),player=$("joinDisplayName").value.trim();
   if(!c||!player)throw Error("参加コードと表示名を入力してください。");
   const q=query(ref(db,"tournaments"),orderByChild("code"),equalTo(c)),snap=await get(q);
   if(!snap.exists())throw Error("大会が見つかりません。コードを確認してください。");
