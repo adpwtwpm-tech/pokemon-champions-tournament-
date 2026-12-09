@@ -201,6 +201,9 @@ $("joinBtn").onclick=async()=>{
   const q=query(ref(db,"tournaments"),orderByChild("code"),equalTo(c)),snap=await get(q);
   if(!snap.exists())throw Error("大会が見つかりません。コードを確認してください。");
   const [id,data]=Object.entries(snap.val())[0];
+  const players=data.players||{};
+const alreadyUsed=Object.values(players).some(p=>p.name.trim().toLowerCase()===player.toLowerCase());
+if(alreadyUsed)throw Error("この名前はすでに使用されています。");
   await set(ref(db,`tournaments/${id}/players/${uid}`),{name:player,joinedAt:Date.now()});listen(id);
  }catch(e){alert("参加できませんでした："+e.message)}
 };
