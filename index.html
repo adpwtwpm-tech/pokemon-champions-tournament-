@@ -320,7 +320,7 @@ async function loadMyTournaments(){
    if(!me)return "";
    return `<div class="rank">
     <strong>${safe(data.name||"名称未設定")}</strong>
-    <span>${rank}位</span>
+    <span>${rank ? rank+"位" : "順位未確定"}</span>
     <span>${me.w}勝${me.l}敗　${me.points} pt</span>
     <span class="pill">${data.ended?"終了済み":"開催中"}</span>
    </div>`;
