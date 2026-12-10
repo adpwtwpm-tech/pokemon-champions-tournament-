@@ -365,6 +365,7 @@ if(alreadyUsed)throw Error("この名前はすでに使用されています。"
 $("matchesPane").addEventListener("click",async e=>{
  const reportId=e.target.dataset.report,approveId=e.target.dataset.approve;
  try{
+  if(currentData?.ended)throw Error("この大会は終了しているため、結果を登録できません。");
   if(reportId){const winner=$("winner-"+reportId).value;if(!winner)throw Error("勝者を選択してください。");await set(ref(db,`tournaments/${currentId}/reports/${reportId}/${uid}`),{winnerUid:winner,createdAt:Date.now()});}
   if(approveId){await set(ref(db,`tournaments/${currentId}/approvals/${approveId}/${uid}`),true);}
  }catch(err){alert("保存できませんでした："+err.message)}
