@@ -266,7 +266,8 @@ function render(){
  $("currentCode").textContent=currentData.code;
  $("rolePill").textContent=currentData.ownerUid===uid?"主催者":"参加者";
  const ms=matchesFor(currentData);
- $("matchesPane").innerHTML=ms.length?ms.map(m=>{
+ const myMatches=ms.filter(m=>m.bye?m.winner===uid:(m.a===uid||m.b===uid));
+$("matchesPane").innerHTML=myMatches.length?myMatches.map(m=>{
    if(m.bye)return `<div class="match"><div class="matchtop"><strong>第${m.round}ラウンド</strong><span class="pill">シード</span></div>${safe(nameFor(m.winner))} が次へ進出</div>`;
    const reportEntries=Object.entries(m.report||{});
    const report=reportEntries[0];
