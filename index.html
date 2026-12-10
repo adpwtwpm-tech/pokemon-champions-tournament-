@@ -247,7 +247,9 @@ function render(){
  const canRemove=currentData.ownerUid===uid && id!==currentData.ownerUid;
  return `<div class="rank"><span>${i+1}. ${safe(p.name)}</span><span class="pill">${id===currentData.ownerUid?"主催者":"参加者"}</span>${canRemove?`<button class="danger" data-remove-player="${id}">削除</button>`:""}</div>`;
 }).join("");
- ["matches","ranking","players"].forEach(t=>$(t+"Pane").classList.toggle("hidden",activeTab!==t));
+ ["matches","ranking","players","admin"].forEach(t=>$(t+"Pane").classList.toggle("hidden",activeTab!==t));
+$("adminTab").style.display=currentData.ownerUid===uid?"":"none";
+if(currentData.ownerUid!==uid&&activeTab==="admin")activeTab="matches";
 }
 async function ensureAuth(){if(!auth.currentUser){await signInAnonymously(auth)}uid=auth.currentUser.uid;$("userStatus").textContent="匿名ログイン済み";}
 function saveCurrentTournament(id){
