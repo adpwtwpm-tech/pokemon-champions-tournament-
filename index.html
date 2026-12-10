@@ -295,7 +295,13 @@ ${currentData.ended
     <p>現在の参加者数：${ps.length}人</p>
     <p class="muted">参加者の削除は「参加者」タブから行えます。</p>
   </div>
-
+  <div class="card">
+    <h3>大会終了</h3>
+    <p class="muted">大会を終了すると、参加者は試合結果を登録できなくなります。</p>
+    ${currentData.ended
+      ? `<button class="secondary" disabled>大会終了済み</button>`
+      : `<button class="danger" id="endTournamentBtn">大会を終了する</button>`}
+  </div>
   <div class="card">
     <h3>試合結果の修正</h3>
     <p class="muted">勝者を選択して修正できます。</p>
