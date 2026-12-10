@@ -638,5 +638,16 @@ const winner=selectedWinner===""?"":selectedWinner;
   alert("削除できませんでした："+err.message);
  }
 });
+$("activeTournaments").addEventListener("click",e=>{
+ const id=e.target.dataset.openTournament;
+ if(!id)return;
+
+ listen(id);
+
+ $("activePane").classList.add("hidden");
+ $("joinPane").classList.add("hidden");
+ $("createPane").classList.add("hidden");
+ $("myPagePane").classList.add("hidden");
+});
 </script>
 </body></html>
