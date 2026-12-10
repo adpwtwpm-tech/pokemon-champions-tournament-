@@ -312,7 +312,9 @@ async function loadMyTournaments(){
 
   area.innerHTML=list.map(({data})=>{
    const ranking=standings(data);
-   const rank=ranking.findIndex(p=>p.id===uid)+1;
+   const rank=data.format==="league"
+ ? ranking.findIndex(p=>p.id===uid)+1
+ : tournamentRank(data,uid);
    const me=ranking.find(p=>p.id===uid);
    console.log("順位確認:", ranking, "自分のUID:", uid, "順位:", rank);
    if(!me)return "";
