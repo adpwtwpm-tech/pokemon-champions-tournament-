@@ -469,9 +469,11 @@ $("showJoinTab").onclick=()=>{
  $("joinPane").classList.remove("hidden");
  $("createPane").classList.add("hidden");
  $("myPagePane").classList.add("hidden");
+ $("activePane").classList.add("hidden");
 
  $("showJoinTab").classList.remove("secondary");
  $("showCreateTab").classList.add("secondary");
+ $("showActiveTab").classList.add("secondary");
  $("showMyPageTab").classList.add("secondary");
 };
 
@@ -479,20 +481,38 @@ $("showCreateTab").onclick=()=>{
  $("createPane").classList.remove("hidden");
  $("joinPane").classList.add("hidden");
  $("myPagePane").classList.add("hidden");
+ $("activePane").classList.add("hidden");
 
  $("showCreateTab").classList.remove("secondary");
  $("showJoinTab").classList.add("secondary");
+ $("showActiveTab").classList.add("secondary");
  $("showMyPageTab").classList.add("secondary");
 };
 $("showMyPageTab").onclick=()=>{
  $("myPagePane").classList.remove("hidden");
  $("joinPane").classList.add("hidden");
  $("createPane").classList.add("hidden");
+ $("activePane").classList.add("hidden");
 
  $("showMyPageTab").classList.remove("secondary");
  $("showJoinTab").classList.add("secondary");
  $("showCreateTab").classList.add("secondary");
+ $("showActiveTab").classList.add("secondary");
+
  loadMyTournaments();
+};
+$("showActiveTab").onclick=()=>{
+ $("activePane").classList.remove("hidden");
+ $("joinPane").classList.add("hidden");
+ $("createPane").classList.add("hidden");
+ $("myPagePane").classList.add("hidden");
+
+ $("showActiveTab").classList.remove("secondary");
+ $("showJoinTab").classList.add("secondary");
+ $("showCreateTab").classList.add("secondary");
+ $("showMyPageTab").classList.add("secondary");
+
+ loadActiveTournaments();
 };
 $("matchesPane").addEventListener("click",async e=>{
  const reportId=e.target.dataset.report,approveId=e.target.dataset.approve;
