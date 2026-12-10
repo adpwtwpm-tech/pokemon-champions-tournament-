@@ -263,7 +263,42 @@ function standings(data){
  }
  return rows.sort((a,b)=>b.points-a.points||b.w-a.w||a.l-b.l||a.name.localeCompare(b.name));
 }
-function render(){
+async function loadMyTournaments(){
+ const area=$("myTournaments");
+ area.innerHTML='<p class="muted">大会データを読み込んでいます。</p>';
+
+ try{
+  await ensureAuth();
+  const snap=await get(ref(db,"tournaments"));
+
+  if(!snap.exists()){
+   area.innerHTML='<p class="muted">参加した大会はありません。</p>';
+   return;
+  }
+
+  const list=Object.entries(snap.val())
+   .filter(([id,data])=>data.players?.[uid])
+   .map(([id,data])=>({id,data}));
+
+  if(list.length===0){
+   area.innerHTML='<p class="muted">参加した大会はありません。</p>';
+   return;
+  }
+
+  area.innerHTML=list.map(({data})=>{
+   const me=standings(data).find(p=>p.id===uid);
+   if(!me)return "";
+   return `<div class="rank">
+    <strong>${safe(data.name||"名称未設定")}</strong>
+    <span>${me.w}勝${me.l}敗　${me.points} pt</span>
+    <span class="pill">${data.ended?"終了済み":"開催中"}</span>
+   </div>`;
+  }).join("");
+ }catch(e){
+  area.innerHTML='<p class="muted">大会履歴を読み込めませんでした。</p>';
+ }
+}
+　function render(){
  if(!currentData)return;
  $("currentCard").classList.remove("hidden");
  $("currentName").textContent=currentData.name||"大会";
