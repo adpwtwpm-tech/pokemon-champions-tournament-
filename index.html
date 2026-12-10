@@ -339,16 +339,20 @@ $("matchesPane").addEventListener("click",async e=>{
 });
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;render()});
 $("copyCodeBtn").onclick=async()=>{try{await navigator.clipboard.writeText(currentData.code);alert("参加コードをコピーしました。")}catch{alert("参加コード："+currentData.code)}};
-$("changeTournamentNameBtn").onclick=async()=>{
+$("adminPane").addEventListener("click",async e=>{
+ if(e.target.id!=="changeTournamentNameBtn")return;
+
  if(!currentData || currentData.ownerUid!==uid){
   alert("主催者のみ変更できます。");
   return;
  }
+
  const newName=$("adminTournamentName").value.trim();
  if(!newName){
   alert("大会名を入力してください。");
   return;
  }
+
  try{
   await update(ref(db,`tournaments/${currentId}`),{name:newName});
   $("adminTournamentName").value="";
@@ -356,7 +360,7 @@ $("changeTournamentNameBtn").onclick=async()=>{
  }catch(e){
   alert("変更できませんでした："+e.message);
  }
-};
+});
 　$("signOutBtn").onclick=()=>{
  if(stopListen)stopListen();
  stopListen=null;
