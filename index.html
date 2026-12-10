@@ -272,18 +272,42 @@ function render(){
 }).join("");
   if(currentData.ownerUid===uid){
   $("adminPane").innerHTML=`
-    <h3>大会管理メニュー</h3>
-    <div class="notice">主催者専用の管理画面です。</div>
-    <div class="card">
-      <div class="card">
-  <h3>大会名の変更</h3>
-  <input id="adminTournamentName" maxlength="30" placeholder="新しい大会名">
-  <button id="changeTournamentNameBtn">大会名を変更</button>
-</div><h3>参加者管理</h3>
-      <p>現在の参加者数：${ps.length}人</p>
-      <p class="muted">参加者の削除は「参加者」タブから行えます。</p>
-    </div>
-  `;
+  <h3>大会管理メニュー</h3>
+  <div class="notice">主催者専用の管理画面です。</div>
+
+  <div class="card">
+    <h3>大会名の変更</h3>
+    <input id="adminTournamentName" maxlength="30" placeholder="新しい大会名">
+    <button id="changeTournamentNameBtn">大会名を変更</button>
+  </div>
+
+  <div class="card">
+    <h3>参加者管理</h3>
+    <p>現在の参加者数：${ps.length}人</p>
+    <p class="muted">参加者の削除は「参加者」タブから行えます。</p>
+  </div>
+
+  <div class="card">
+    <h3>試合結果の修正</h3>
+    <p class="muted">勝者を選択して修正できます。</p>
+    ${ms.filter(m=>!m.bye).map(m=>`
+      <div class="match">
+        <strong>${currentData.format==="league"?"対戦":"第"+m.round+"ラウンド"}</strong>
+        <div class="versus">
+          <span>${safe(nameFor(m.a))}</span>
+          <b>VS</b>
+          <span>${safe(nameFor(m.b))}</span>
+        </div>
+        <select id="adminWinner-${m.id}">
+          <option value="">未確定にする</option>
+          <option value="${m.a}" ${m.winner===m.a?"selected":""}>${safe(nameFor(m.a))} の勝利</option>
+          <option value="${m.b}" ${m.winner===m.b?"selected":""}>${safe(nameFor(m.b))} の勝利</option>
+        </select>
+        <button data-admin-result="${m.id}" style="margin-top:8px">結果を修正</button>
+      </div>
+    `).join("")}
+  </div>
+`;
 }
  if(currentData.ownerUid!==uid&&activeTab==="admin")activeTab="matches";
 $("adminTab").style.display=currentData.ownerUid===uid?"":"none";
