@@ -368,25 +368,39 @@ $("matchesPane").addEventListener("click",async e=>{
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;render()});
 $("copyCodeBtn").onclick=async()=>{try{await navigator.clipboard.writeText(currentData.code);alert("参加コードをコピーしました。")}catch{alert("参加コード："+currentData.code)}};
 $("adminPane").addEventListener("click",async e=>{
- if(e.target.id!=="changeTournamentNameBtn")return;
+ const resultButton=e.target.closest("[data-admin-result]");
+ const isNameButton=e.target.id==="changeTournamentNameBtn";
+
+ if(!resultButton&&!isNameButton)return;
 
  if(!currentData || currentData.ownerUid!==uid){
-  alert("主催者のみ変更できます。");
-  return;
- }
-
- const newName=$("adminTournamentName").value.trim();
- if(!newName){
-  alert("大会名を入力してください。");
+  alert("主催者のみ操作できます。");
   return;
  }
 
  try{
-  await update(ref(db,`tournaments/${currentId}`),{name:newName});
-  $("adminTournamentName").value="";
-  alert("大会名を変更しました。");
- }catch(e){
-  alert("変更できませんでした："+e.message);
+  if(isNameButton){
+   const newName=$("adminTournamentName").value.trim();
+   if(!newName)throw Error("大会名を入力してください。");
+
+   await update(ref(db,`tournaments/${currentId}`),{name:newName});
+   $("adminTournamentName").value="";
+   alert("大会名を変更しました。");
+   return;
+  }
+
+  const mid=resultButton.dataset.adminResult;
+  const winner=$("adminWinner-"+mid).value||null;
+
+  await set(ref(db,`tournaments/${currentId}/adminResults/${mid}`),{
+   winnerUid:winner,
+   updatedAt:Date.now()
+  });
+
+  alert("試合結果を修正しました。");
+
+ }catch(err){
+  alert("保存できませんでした："+err.message);
  }
 });
 　$("signOutBtn").onclick=()=>{
