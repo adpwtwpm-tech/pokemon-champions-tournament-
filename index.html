@@ -200,7 +200,7 @@ const overridden=new Set(Object.keys(adminResults));
 
 for(const [mid,result] of Object.entries(adminResults)){
  const winner=typeof result==="string"?result:result?.winnerUid;
- if(winner)confirmed[mid]=winner;
+ if(winner && winner!=="null")confirmed[mid]=winner;
 }
  for(const [mid,byUid] of Object.entries(reports)){
    const entries=Object.entries(byUid||{});
