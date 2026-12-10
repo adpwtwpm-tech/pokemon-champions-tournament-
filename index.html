@@ -271,7 +271,11 @@ function render(){
     <h3>大会管理メニュー</h3>
     <div class="notice">主催者専用の管理画面です。</div>
     <div class="card">
-      <h3>参加者管理</h3>
+      <div class="card">
+  <h3>大会名の変更</h3>
+  <input id="adminTournamentName" maxlength="30" placeholder="新しい大会名">
+  <button id="changeTournamentNameBtn">大会名を変更</button>
+</div><h3>参加者管理</h3>
       <p>現在の参加者数：${ps.length}人</p>
       <p class="muted">参加者の削除は「参加者」タブから行えます。</p>
     </div>
