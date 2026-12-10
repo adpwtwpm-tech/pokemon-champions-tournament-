@@ -266,6 +266,17 @@ function render(){
  const canRemove=currentData.ownerUid===uid && id!==currentData.ownerUid;
  return `<div class="rank"><span>${i+1}. ${safe(p.name)}</span><span class="pill">${id===currentData.ownerUid?"主催者":"参加者"}</span>${canRemove?`<button class="danger" data-remove-player="${id}">削除</button>`:""}</div>`;
 }).join("");
+  if(currentData.ownerUid===uid){
+  $("adminPane").innerHTML=`
+    <h3>大会管理メニュー</h3>
+    <div class="notice">主催者専用の管理画面です。</div>
+    <div class="card">
+      <h3>参加者管理</h3>
+      <p>現在の参加者数：${ps.length}人</p>
+      <p class="muted">参加者の削除は「参加者」タブから行えます。</p>
+    </div>
+  `;
+}
  ["matches","ranking","players","admin"].forEach(t=>$(t+"Pane").classList.toggle("hidden",activeTab!==t));
 $("adminTab").style.display=currentData.ownerUid===uid?"":"none";
 if(currentData.ownerUid!==uid&&activeTab==="admin")activeTab="matches";
