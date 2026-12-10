@@ -295,8 +295,8 @@ async function loadMyTournaments(){
    </div>`;
   }).join("");
  }catch(e){
-  area.innerHTML='<p class="muted">大会履歴を読み込めませんでした。</p>';
- }
+  area.innerHTML='<p class="muted">読み込みエラー：'+safe(e.message)+'</p>';
+}
 }
 　function render(){
  if(!currentData)return;
