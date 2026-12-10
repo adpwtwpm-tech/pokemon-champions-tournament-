@@ -385,6 +385,19 @@ if(alreadyUsed)throw Error("この名前はすでに使用されています。"
   await set(ref(db,`tournaments/${id}/players/${uid}`),{name:player,joinedAt:Date.now()});listen(id);
  }catch(e){alert("参加できませんでした："+e.message)}
 };
+$("showJoinTab").onclick=()=>{
+ $("joinPane").classList.remove("hidden");
+ $("createPane").classList.add("hidden");
+ $("showJoinTab").classList.remove("secondary");
+ $("showCreateTab").classList.add("secondary");
+};
+
+$("showCreateTab").onclick=()=>{
+ $("createPane").classList.remove("hidden");
+ $("joinPane").classList.add("hidden");
+ $("showCreateTab").classList.remove("secondary");
+ $("showJoinTab").classList.add("secondary");
+};
 $("matchesPane").addEventListener("click",async e=>{
  const reportId=e.target.dataset.report,approveId=e.target.dataset.approve;
  try{
