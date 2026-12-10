@@ -278,6 +278,9 @@ function render(){
   $("adminPane").innerHTML=`
   <h3>大会管理メニュー</h3>
   <div class="notice">主催者専用の管理画面です。</div>
+${currentData.ended
+ ? `<div class="notice">この大会は終了しています。</div>`
+ : `<div class="notice">この大会は開催中です。</div>`}
 
   <div class="card">
     <h3>大会名の変更</h3>
