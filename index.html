@@ -358,7 +358,7 @@ async function connectFirebase(){
   auth=getAuth(app);db=getDatabase(app);await ensureAuth();
   const lastId=localStorage.getItem("lastTournamentId");
   if(lastId) listen(lastId);
-  $("appArea").classList.remove("hidden");message("configMsg","Firebaseに接続しました。大会に参加・作成できます。");
+  $("appArea").classList.remove("hidden");
  }catch(e){message("configMsg","接続できませんでした："+e.message,true)}
 }
 connectFirebase();
