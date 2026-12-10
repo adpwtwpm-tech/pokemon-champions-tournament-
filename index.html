@@ -337,6 +337,40 @@ async function loadMyTournaments(){
   area.innerHTML='<p class="muted">読み込みエラー：'+safe(e.message)+'</p>';
 }
 }
+async function loadActiveTournaments(){
+ const area=$("activeTournaments");
+ area.innerHTML='<p class="muted">読み込み中...</p>';
+
+ try{
+  await ensureAuth();
+  const snap=await get(ref(db,"tournaments"));
+
+  if(!snap.exists()){
+   area.innerHTML='<p class="muted">参加中の大会はありません。</p>';
+   return;
+  }
+
+  const list=Object.entries(snap.val())
+   .filter(([id,data])=>data.players?.[uid] && !data.ended)
+   .sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+
+  if(list.length===0){
+   area.innerHTML='<p class="muted">参加中の大会はありません。</p>';
+   return;
+  }
+
+  area.innerHTML=list.map(([id,data])=>`
+   <div class="rank">
+    <strong>${safe(data.name||"名称未設定")}</strong>
+    <span class="pill">${data.format==="league"?"総当たりリーグ":"トーナメント"}</span>
+    <button data-open-tournament="${id}">大会を開く</button>
+   </div>
+  `).join("");
+
+ }catch(e){
+  area.innerHTML='<p class="muted">読み込みエラー：'+safe(e.message)+'</p>';
+ }
+}
 　function render(){
  if(!currentData)return;
  $("currentCard").classList.remove("hidden");
