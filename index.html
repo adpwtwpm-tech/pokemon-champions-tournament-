@@ -286,7 +286,9 @@ async function loadMyTournaments(){
   }
 
   area.innerHTML=list.map(({data})=>{
-   const me=standings(data).find(p=>p.id===uid);
+   const ranking=standings(data);
+   const rank=ranking.findIndex(p=>p.id===uid)+1;
+   const me=ranking.find(p=>p.id===uid);
    if(!me)return "";
    return `<div class="rank">
     <strong>${safe(data.name||"名称未設定")}</strong>
