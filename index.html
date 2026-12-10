@@ -155,8 +155,15 @@ footer{color:#8794a6;font-size:12px;text-align:center;padding:20px}
     <h3>参加者管理</h3>
     <p class="muted">参加者の確認や削除ができます。</p>
   </div>
-  <div class="card">
-    <h3>試合結果の修正</h3>
+<div class="card">
+  <h3>大会終了</h3>
+  <p class="muted">大会を終了すると、参加者は試合結果を登録できなくなります。</p>
+  ${currentData.ended
+    ? `<button class="secondary" disabled>大会終了済み</button>`
+    : `<button class="danger" id="endTournamentBtn">大会を終了する</button>`}
+</div>
+<div class="card">
+  <h3>試合結果の修正</h3>
     <p class="muted">登録済みの試合結果を確認・修正します。</p>
   </div>
   <div class="card">
