@@ -277,9 +277,9 @@ function render(){
     </div>
   `;
 }
- ["matches","ranking","players","admin"].forEach(t=>$(t+"Pane").classList.toggle("hidden",activeTab!==t));
+ if(currentData.ownerUid!==uid&&activeTab==="admin")activeTab="matches";
 $("adminTab").style.display=currentData.ownerUid===uid?"":"none";
-if(currentData.ownerUid!==uid&&activeTab==="admin")activeTab="matches";
+["matches","ranking","players","admin"].forEach(t=>$(t+"Pane").classList.toggle("hidden",activeTab!==t));
 }
 async function ensureAuth(){if(!auth.currentUser){await signInAnonymously(auth)}uid=auth.currentUser.uid;$("userStatus").textContent="匿名ログイン済み";}
 function saveCurrentTournament(id){
