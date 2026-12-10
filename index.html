@@ -162,7 +162,9 @@ footer{color:#8794a6;font-size:12px;text-align:center;padding:20px}
   <div class="card">
     <h3>大会終了</h3>
     <p class="muted">大会を終了すると、参加者は試合結果を登録できなくなります。</p>
-<button class="danger" id="endTournamentBtn">大会を終了する</button>
+${currentData.ended
+ ? `<button class="secondary" disabled>大会終了済み</button>`
+ : `<button class="danger" id="endTournamentBtn">大会を終了する</button>`}
   </div>
 </div>
 </div>
