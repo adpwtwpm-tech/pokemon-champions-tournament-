@@ -399,8 +399,9 @@ $("adminPane").addEventListener("click",async e=>{
  return;
 }
  const isNameButton=e.target.id==="changeTournamentNameBtn";
+const isEndButton=e.target.id==="endTournamentBtn";
 
- if(!resultButton&&!isNameButton)return;
+if(!resultButton&&!isNameButton&&!isEndButton)return;
 
  if(!currentData || currentData.ownerUid!==uid){
   alert("主催者のみ操作できます。");
