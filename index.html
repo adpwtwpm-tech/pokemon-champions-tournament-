@@ -122,15 +122,19 @@ footer{color:#8794a6;font-size:12px;text-align:center;padding:20px}
 </section>
 
 <section id="appArea" class="hidden">
-<div class="card">
+<div class="row" style="margin-bottom:12px">
+  <button type="button" id="showJoinTab">大会に参加</button>
+  <button type="button" class="secondary" id="showCreateTab">大会を作成</button>
+</div>
+<div class="card" id="joinPane">
 <h2>大会に参加</h2>
 <label>大会コード</label><input id="joinCode" placeholder="例：AB12CD" maxlength="8">
 <label>参加者の表示名（ニックネーム）</label><input id="joinDisplayName" placeholder="ゲーム内の名前など" maxlength="20">
 <div class="row" style="margin-top:8px"><button id="joinBtn">コードで参加</button></div>
 </div>
 
-<div class="card">
-<h2>③ 新しい大会を作成</h2>
+<div class="card hidden" id="createPane">
+<h2>大会を作成</h2>
 <label>大会名</label><input id="eventName" value="ポケモンチャンピオンズ大会" maxlength="60">
 <label>自分の表示名（本名は使わないでください）</label><input id="displayName" placeholder="ゲーム内の名前など" maxlength="20">
 <label>大会形式</label><select id="format"><option value="league">総当たりリーグ</option><option value="tournament">トーナメント</option></select>
