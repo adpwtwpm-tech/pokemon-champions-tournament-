@@ -4,28 +4,89 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pokémon Champions 大会運営</title>
+
 <style>
-:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#17243a;background:#f3f6fb}
-*{box-sizing:border-box}body{margin:0}.hero{background:#172d4c;color:white;padding:24px 18px}
-.hero small{letter-spacing:.14em;color:#c9d8ec}.hero h1{font-size:22px;margin:8px 0}.wrap{max-width:900px;margin:auto;padding:16px}
-.card{background:white;border:1px solid #dce4ef;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #142b4810}
-h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:8px 0}
-label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}
-input,select,button{font:inherit}input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;background:white}
-button{border:0;border-radius:10px;padding:11px 14px;background:#245b9b;color:white;font-weight:700;cursor:pointer}
-button.secondary{background:#e8eef6;color:#20334d}button.danger{background:#a33b3b}
-.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tabs button{flex:1;min-width:90px}
-.muted{color:#66758b;font-size:13px}.notice{padding:10px 12px;border-radius:10px;background:#eef5ff;color:#1d4c80;margin:10px 0}
-.error{background:#fff0f0;color:#922}.good{background:#effaf2;color:#176334}
-.hidden{display:none!important}.pill{display:inline-block;border-radius:99px;padding:3px 9px;background:#edf2f8;font-size:12px}
-.match{border:1px solid #dce4ef;border-radius:12px;padding:12px;margin:9px 0}
-.matchtop{display:flex;justify-content:space-between;gap:8px;align-items:center}.versus{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;font-weight:700}
-.versus span{flex:1}.versus span:last-child{text-align:right}.rank{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8edf4;padding:10px 2px}
-small.help{display:block;color:#66758b;line-height:1.5;margin-top:6px}
-footer{color:#69788c;font-size:12px;text-align:center;padding:20px}
-@media(min-width:650px){.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+:root{
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:#f1f5f9;
+  background:#101318;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#101318;color:#f1f5f9}
+.hero{
+  background:linear-gradient(120deg,#171c27,#252d3c);
+  color:white;padding:28px 18px;
+  border-bottom:3px solid #e63946;
+}
+.hero small{letter-spacing:.16em;color:#aab8cc}
+.hero h1{font-size:24px;margin:8px 0}
+.wrap{max-width:900px;margin:auto;padding:16px}
+.card{
+  background:#1c222d;border:1px solid #343e4e;
+  border-radius:14px;padding:16px;margin:12px 0;
+  box-shadow:0 4px 14px #0005;
+}
+h2{font-size:18px;margin:0 0 12px;color:#fff}
+h3{font-size:15px;margin:8px 0;color:#dce5f2}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px;color:#cbd5e1}
+input,select,button{font:inherit}
+input,select{
+  width:100%;padding:11px;border:1px solid #465367;
+  border-radius:9px;background:#111720;color:#fff;
+}
+input:focus,select:focus{outline:2px solid #3985d6}
+button{
+  border:1px solid #ed4954;border-radius:9px;
+  padding:11px 14px;background:#c92e3b;
+  color:white;font-weight:700;cursor:pointer;
+}
+button:hover{filter:brightness(1.15)}
+button.secondary{
+  background:#26364b;color:#dceaff;border-color:#45617f;
+}
+button.danger{background:#922b35;border-color:#c34b55}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1;min-width:140px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.tabs button{flex:1;min-width:90px}
+.muted{color:#9ba9bb;font-size:13px}
+.notice{
+  padding:10px 12px;border-radius:10px;
+  background:#1d3550;color:#b9dcff;margin:10px 0;
+}
+.error{background:#4b2228;color:#ffc4c8}
+.good{background:#183e30;color:#a9f0c7}
+.hidden{display:none!important}
+.pill{
+  display:inline-block;border-radius:99px;padding:3px 9px;
+  background:#303b4c;color:#dce7f5;font-size:12px;
+}
+.match{
+  border:1px solid #3a4658;border-radius:12px;
+  padding:12px;margin:9px 0;background:#171d27;
+}
+.matchtop{
+  display:flex;justify-content:space-between;
+  gap:8px;align-items:center;
+}
+.versus{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin:10px 0;font-weight:700;
+}
+.versus span{flex:1}
+.versus span:last-child{text-align:right}
+.versus b{color:#ff5964}
+.rank{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:8px;border-bottom:1px solid #343e4e;padding:12px 2px;
+}
+small.help{display:block;color:#9ba9bb;line-height:1.5;margin-top:6px}
+footer{color:#8794a6;font-size:12px;text-align:center;padding:20px}
+@media(min-width:650px){
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+}
 </style>
+
 </head>
 <body>
 <header class="hero"><small>TOURNAMENT MANAGEMENT</small><h1>Pokémon Champions 大会運営</h1><div>大会作成・参加・対戦報告・順位確認</div></header>
