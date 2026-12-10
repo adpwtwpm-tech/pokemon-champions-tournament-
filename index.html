@@ -448,6 +448,7 @@ $("showMyPageTab").onclick=()=>{
  $("showMyPageTab").classList.remove("secondary");
  $("showJoinTab").classList.add("secondary");
  $("showCreateTab").classList.add("secondary");
+ loadMyTournaments();
 };
 $("matchesPane").addEventListener("click",async e=>{
  const reportId=e.target.dataset.report,approveId=e.target.dataset.approve;
