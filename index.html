@@ -324,7 +324,12 @@ $("matchesPane").innerHTML=myMatches.length?myMatches.map(m=>{
  const ps=Object.entries(currentData.players||{});
  $("playersPane").innerHTML=ps.map(([id,p],i)=>{
  const canRemove=currentData.ownerUid===uid && id!==currentData.ownerUid;
- return `<div class="rank"><span>${i+1}. ${safe(p.name)}</span><span class="pill">${id===currentData.ownerUid?"主催者":"参加者"}</span>${canRemove?`<button class="danger" data-remove-player="${id}">削除</button>`:""}</div>`;
+ return `<div class="rank">
+    <strong>${safe(data.name||"名称未設定")}</strong>
+    <span>${rank}位</span>
+    <span>${me.w}勝${me.l}敗　${me.points} pt</span>
+    <span class="pill">${data.ended?"終了済み":"開催中"}</span>
+   </div>`;
 }).join("");
   if(currentData.ownerUid===uid){
   $("adminPane").innerHTML=`
