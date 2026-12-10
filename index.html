@@ -373,6 +373,25 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{activeTab=b.da
 $("copyCodeBtn").onclick=async()=>{try{await navigator.clipboard.writeText(currentData.code);alert("参加コードをコピーしました。")}catch{alert("参加コード："+currentData.code)}};
 $("adminPane").addEventListener("click",async e=>{
  const resultButton=e.target.closest("[data-admin-result]");
+ if(e.target.id==="endTournamentBtn"){
+ if(!currentData || currentData.ownerUid!==uid){
+  alert("主催者のみ操作できます。");
+  return;
+ }
+
+ if(!confirm("本当に大会を終了しますか？"))return;
+
+ try{
+  await update(ref(db,`tournaments/${currentId}`),{
+   ended:true,
+   endedAt:Date.now()
+  });
+  alert("大会を終了しました。");
+ }catch(err){
+  alert("終了できませんでした："+err.message);
+ }
+ return;
+}
  const isNameButton=e.target.id==="changeTournamentNameBtn";
 
  if(!resultButton&&!isNameButton)return;
