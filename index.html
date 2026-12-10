@@ -465,13 +465,7 @@ const winner=selectedWinner===""?"":selectedWinner;
   alert("保存できませんでした："+err.message);
  }
 });
-　$("signOutBtn").onclick=()=>{
- if(stopListen)stopListen();
- stopListen=null;
- currentId=null;
- currentData=null;
- $("currentCard").classList.add("hidden");
-};
+　
  $("playersPane").addEventListener("click", async e=>{
  const targetUid=e.target.dataset.removePlayer;
  if(!targetUid)return;
