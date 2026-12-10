@@ -136,7 +136,14 @@ footer{color:#8794a6;font-size:12px;text-align:center;padding:20px}
 <label>大会形式</label><select id="format"><option value="league">総当たりリーグ</option><option value="tournament">トーナメント</option></select>
 <button id="createBtn" style="margin-top:10px">大会を作成して参加コードを発行</button>
 </div>
-<div class="card hidden" id="myPagePane">
+<div class="card hidden" id="activePane">
+<h2>参加中の大会</h2>
+  <p class="muted">現在参加している大会の一覧です。</p>
+  <div id="activeTournaments">
+    <p class="muted">大会データを読み込んでいます。</p>
+  </div>
+</div>
+  <div class="card hidden" id="myPagePane">
   <h2>マイページ</h2>
   <p class="muted">過去に参加した大会の結果を確認できます。</p>
   <div id="myTournaments">
