@@ -393,7 +393,8 @@ $("adminPane").addEventListener("click",async e=>{
   }
 
   const mid=resultButton.dataset.adminResult;
-  const winner=$("adminWinner-"+mid).value||null;
+  const selectedWinner=$("adminWinner-"+mid).value;
+const winner=selectedWinner===""?"":selectedWinner;
 
   console.log("保存する結果",currentId,mid,winner);await set(ref(db,`tournaments/${currentId}/adminResults/${mid}`),{
    winnerUid:winner,
