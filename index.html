@@ -194,11 +194,14 @@ function nameFor(id){return currentData?.players?.[id]?.name||"未確定"}
 function matchesFor(data){
  const players=Object.entries(data.players||{}).sort((a,b)=>(a[1].joinedAt||0)-(b[1].joinedAt||0));
  const reports=data.reports||{}, approvals=data.approvals||{};
-const confirmed=Object.fromEntries(
- Object.entries(data.adminResults||{})
- .map(([mid,result])=>[mid,typeof result==="string"?result:result?.winnerUid])
- .filter(([,winner])=>!!winner)
-);
+const adminResults=data.adminResults||{};
+const confirmed={};
+const overridden=new Set(Object.keys(adminResults));
+
+for(const [mid,result] of Object.entries(adminResults)){
+ const winner=typeof result==="string"?result:result?.winnerUid;
+ if(winner)confirmed[mid]=winner;
+}
  for(const [mid,byUid] of Object.entries(reports)){
    const entries=Object.entries(byUid||{});
    for(const [reporter,r] of entries){
