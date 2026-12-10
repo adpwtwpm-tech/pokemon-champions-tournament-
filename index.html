@@ -340,7 +340,7 @@ ${currentData.ended
 $("adminTab").style.display=currentData.ownerUid===uid?"":"none";
 ["matches","ranking","players","admin"].forEach(t=>$(t+"Pane").classList.toggle("hidden",activeTab!==t));
 }
-async function ensureAuth(){if(!auth.currentUser){await signInAnonymously(auth)}uid=auth.currentUser.uid;$("userStatus").textContent="匿名ログイン済み";}
+async function ensureAuth(){if(!auth.currentUser){await signInAnonymously(auth)}uid=auth.currentUser.uid;}
 function saveCurrentTournament(id){
  localStorage.setItem("lastTournamentId",id);
 }
