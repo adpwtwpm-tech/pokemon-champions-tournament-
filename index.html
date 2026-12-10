@@ -203,7 +203,7 @@ const confirmed=Object.fromEntries(
    const entries=Object.entries(byUid||{});
    for(const [reporter,r] of entries){
      const otherApproved=Object.keys(approvals[mid]||{}).some(x=>x!==reporter && approvals[mid][x]===true);
-     if(otherApproved){confirmed[mid]=r.winnerUid;break;}
+     if(otherApproved && !confirmed[mid]){confirmed[mid]=r.winnerUid;break;}
    }
  }
  if(data.format==="league"){
