@@ -289,6 +289,7 @@ async function loadMyTournaments(){
    const ranking=standings(data);
    const rank=ranking.findIndex(p=>p.id===uid)+1;
    const me=ranking.find(p=>p.id===uid);
+   console.log("順位確認:", ranking, "自分のUID:", uid, "順位:", rank);
    if(!me)return "";
    return `<div class="rank">
     <strong>${safe(data.name||"名称未設定")}</strong>
