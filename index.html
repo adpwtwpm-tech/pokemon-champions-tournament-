@@ -253,6 +253,31 @@ for(const [mid,result] of Object.entries(adminResults)){
  }
  return out;
 }
+function tournamentRank(data, uid){
+ const matches=matchesFor(data);
+ const eliminatedAt={};
+ let champion=null;
+
+ for(const m of matches){
+  if(!m.winner || m.bye || !m.a || !m.b)continue;
+
+  const loser=m.a===m.winner?m.b:m.a;
+  eliminatedAt[loser]=m.round;
+ }
+
+ const finalRound=Math.max(0,...matches.map(m=>m.round||0));
+ const finalMatch=matches.find(m=>m.round===finalRound);
+
+ if(finalMatch)champion=finalMatch.winner;
+
+ if(champion===uid)return 1;
+
+ const myRound=eliminatedAt[uid];
+ if(myRound===undefined || !champion)return null;
+
+ const ahead=Object.values(eliminatedAt).filter(r=>r>myRound).length;
+ return ahead+2;
+}
 function standings(data){
  const rows=Object.entries(data.players||{}).map(([id,p])=>({id,name:p.name,w:0,l:0,points:0}));
  const by=Object.fromEntries(rows.map(x=>[x.id,x]));
