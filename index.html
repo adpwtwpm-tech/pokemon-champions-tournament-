@@ -135,7 +135,7 @@ function standings(data){
  }else{
    for(const m of matchesFor(data)){if(m.winner&&by[m.winner]){by[m.winner].w++;by[m.winner].points+=3;const loser=m.a===m.winner?m.b:m.a;if(loser&&by[loser])by[loser].l++;}}
  }
- return rows.sort((a,b)=>b.points-a.points||b.w-a.w||a.name.localeCompare(b.name));
+ return rows.sort((a,b)=>b.points-a.points||b.w-a.w||a.l-b.l||a.name.localeCompare(b.name));
 }
 function render(){
  if(!currentData)return;
