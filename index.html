@@ -340,7 +340,7 @@ $("matchesPane").addEventListener("click",async e=>{
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;render()});
 $("copyCodeBtn").onclick=async()=>{try{await navigator.clipboard.writeText(currentData.code);alert("参加コードをコピーしました。")}catch{alert("参加コード："+currentData.code)}};
 $("adminPane").addEventListener("click",async e=>{
- if(e.target.id!=="changeTournamentNameBtn")return;alert("ボタンのクリックを検知しました");
+ if(e.target.id!=="changeTournamentNameBtn")return;
 
  if(!currentData || currentData.ownerUid!==uid){
   alert("主催者のみ変更できます。");
