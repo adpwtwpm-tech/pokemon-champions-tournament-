@@ -475,8 +475,7 @@ async function connectFirebase(){
   if(missing.length)throw Error("Firebase設定がまだ登録されていません。主催者がindex.html内のfirebaseConfigを設定してください。");
   app=getApps().length?getApp():initializeApp(firebaseConfig);
   auth=getAuth(app);db=getDatabase(app);await ensureAuth();
-  const lastId=localStorage.getItem("lastTournamentId");
-  if(lastId) listen(lastId);
+
   $("appArea").classList.remove("hidden");
  }catch(e){message("configMsg","接続できませんでした："+e.message,true)}
 }
