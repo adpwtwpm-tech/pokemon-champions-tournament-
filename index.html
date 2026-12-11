@@ -612,6 +612,10 @@ $("showJoinTab").onclick=()=>{
  $("showActiveTab").classList.add("secondary");
  $("showMyPageTab").classList.add("secondary");
 };
+$("joinHomeBtn").onclick=()=>{
+ $("joinPane").classList.add("hidden");
+ document.querySelector(".home-menu").classList.remove("hidden");
+};
 
 $("showCreateTab").onclick=()=>{
  $("createPane").classList.remove("hidden");
