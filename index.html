@@ -108,6 +108,49 @@ footer{color:#8794a6;font-size:12px;text-align:center;padding:20px}
   padding:14px 10px;
   color:#e9b18c;
 }
+.home-menu{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:20px;
+}
+
+.home-menu-card{
+  min-height:130px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:9px;
+  padding:18px;
+  text-align:left;
+  border:1px solid #3b4963;
+  border-radius:14px;
+  background:linear-gradient(145deg,#202e48,#111b2e);
+  color:#fff;
+}
+
+.home-menu-card strong{
+  font-size:17px;
+}
+
+.home-menu-card small{
+  color:#b8c5d9;
+  font-size:12px;
+}
+
+.home-menu-icon{
+  font-size:28px;
+}
+
+.home-menu-card:active{
+  transform:scale(.97);
+}
+
+@media(max-width:480px){
+  .home-menu{gap:10px;}
+  .home-menu-card{padding:13px;min-height:120px;}
+}
 </style>
 
 </head>
