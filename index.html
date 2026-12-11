@@ -628,6 +628,7 @@ $("showJoinTab").onclick=()=>{
 $("joinHomeBtn").onclick=()=>{
  $("joinPane").classList.add("hidden");
  $("homeTop").classList.remove("hidden");
+ document.activeElement.blur();
 };
 $("createHomeBtn").onclick=()=>{
  $("createPane").classList.add("hidden");
