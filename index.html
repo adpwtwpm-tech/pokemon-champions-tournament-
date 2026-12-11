@@ -601,6 +601,7 @@ if(alreadyUsed)throw Error("この名前はすでに使用されています。"
 };
 $("showJoinTab").onclick=()=>{
  $("joinPane").classList.remove("hidden");
+ document.querySelector(".home-menu").classList.add("hidden");
  $("createPane").classList.add("hidden");
  $("myPagePane").classList.add("hidden");
  $("activePane").classList.add("hidden");
