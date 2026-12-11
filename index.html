@@ -627,6 +627,10 @@ $("activeHomeBtn").onclick=()=>{
  $("activePane").classList.add("hidden");
  document.querySelector(".home-menu").classList.remove("hidden");
 };
+$("myPageHomeBtn").onclick=()=>{
+ $("myPagePane").classList.add("hidden");
+ document.querySelector(".home-menu").classList.remove("hidden");
+};
 
 $("showCreateTab").onclick=()=>{
  document.querySelector(".home-menu").classList.add("hidden");
@@ -641,6 +645,7 @@ $("showCreateTab").onclick=()=>{
  $("showMyPageTab").classList.add("secondary");
 };
 $("showMyPageTab").onclick=()=>{
+ document.querySelector(".home-menu").classList.add("hidden");
  $("myPagePane").classList.remove("hidden");
  $("joinPane").classList.add("hidden");
  $("createPane").classList.add("hidden");
@@ -654,6 +659,7 @@ $("showMyPageTab").onclick=()=>{
  loadMyTournaments();
 };
 $("showActiveTab").onclick=()=>{
+ document.querySelector(".home-menu").classList.add("hidden");
  $("activePane").classList.remove("hidden");
  $("joinPane").classList.add("hidden");
  $("createPane").classList.add("hidden");
