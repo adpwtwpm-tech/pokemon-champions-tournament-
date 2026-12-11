@@ -638,6 +638,7 @@ $("createHomeBtn").onclick=()=>{
 $("activeHomeBtn").onclick=()=>{
  $("activePane").classList.add("hidden");
  $("homeTop").classList.remove("hidden");
+ document.activeElement.blur();
 };
 $("myPageHomeBtn").onclick=()=>{
  $("myPagePane").classList.add("hidden");
