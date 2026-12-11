@@ -237,6 +237,7 @@ footer{color:#8794a6;font-size:12px;text-align:center;padding:20px}
 </div>
 <div class="card hidden" id="activePane">
 <h2>参加中の大会</h2>
+  <button type="button" id="activeHomeBtn" class="secondary">⌂ ホームに戻る</button>
   <p class="muted">現在参加している大会の一覧です。</p>
   <div id="activeTournaments">
     <p class="muted">大会データを読み込んでいます。</p>
@@ -617,8 +618,13 @@ $("joinHomeBtn").onclick=()=>{
  $("joinPane").classList.add("hidden");
  document.querySelector(".home-menu").classList.remove("hidden");
 };
+$("createHomeBtn").onclick=()=>{
+ $("createPane").classList.add("hidden");
+ document.querySelector(".home-menu").classList.remove("hidden");
+};
 
 $("showCreateTab").onclick=()=>{
+ document.querySelector(".home-menu").classList.add("hidden");
  $("createPane").classList.remove("hidden");
  $("joinPane").classList.add("hidden");
  $("myPagePane").classList.add("hidden");
