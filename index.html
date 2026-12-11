@@ -597,6 +597,7 @@ async function connectFirebase(){
   auth=getAuth(app);db=getDatabase(app);await ensureAuth();
 
   $("appArea").classList.remove("hidden");
+  $("loadingScreen").classList.add("hidden");
  }catch(e){message("configMsg","接続できませんでした："+e.message,true)}
 }
 connectFirebase();
