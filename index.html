@@ -606,7 +606,7 @@ if(alreadyUsed)throw Error("この名前はすでに使用されています。"
 };
 $("showJoinTab").onclick=()=>{
  $("joinPane").classList.remove("hidden");
- document.querySelector(".home-menu").classList.add("hidden");
+ $("homeTop").classList.add("hidden");
  $("createPane").classList.add("hidden");
  $("myPagePane").classList.add("hidden");
  $("activePane").classList.add("hidden");
@@ -618,23 +618,23 @@ $("showJoinTab").onclick=()=>{
 };
 $("joinHomeBtn").onclick=()=>{
  $("joinPane").classList.add("hidden");
- document.querySelector(".home-menu").classList.remove("hidden");
+ $("homeTop").classList.remove("hidden");
 };
 $("createHomeBtn").onclick=()=>{
  $("createPane").classList.add("hidden");
- document.querySelector(".home-menu").classList.remove("hidden");
+ $("homeTop").classList.remove("hidden");
 };
 $("activeHomeBtn").onclick=()=>{
  $("activePane").classList.add("hidden");
- document.querySelector(".home-menu").classList.remove("hidden");
+ $("homeTop").classList.remove("hidden");
 };
 $("myPageHomeBtn").onclick=()=>{
  $("myPagePane").classList.add("hidden");
- document.querySelector(".home-menu").classList.remove("hidden");
+ $("homeTop").classList.remove("hidden");
 };
 
 $("showCreateTab").onclick=()=>{
- document.querySelector(".home-menu").classList.add("hidden");
+ $("homeTop").classList.add("hidden");
  $("createPane").classList.remove("hidden");
  $("joinPane").classList.add("hidden");
  $("myPagePane").classList.add("hidden");
@@ -646,7 +646,7 @@ $("showCreateTab").onclick=()=>{
  $("showMyPageTab").classList.add("secondary");
 };
 $("showMyPageTab").onclick=()=>{
- document.querySelector(".home-menu").classList.add("hidden");
+ $("homeTop").classList.add("hidden");
  $("myPagePane").classList.remove("hidden");
  $("joinPane").classList.add("hidden");
  $("createPane").classList.add("hidden");
@@ -660,7 +660,7 @@ $("showMyPageTab").onclick=()=>{
  loadMyTournaments();
 };
 $("showActiveTab").onclick=()=>{
- $("homePane").classList.add("hidden");
+ $("homeTop").classList.add("hidden");
  $("activePane").classList.remove("hidden");
  $("joinPane").classList.add("hidden");
  $("createPane").classList.add("hidden");
