@@ -117,11 +117,31 @@ footer{color:#8794a6;font-size:12px;text-align:center;padding:20px}
 
 <section id="appArea" class="hidden">
 <div id="homePane">
-<div class="row" style="margin-bottom:12px">
-  <button type="button" id="showJoinTab">大会に参加</button>
-  <button type="button" class="secondary" id="showCreateTab">大会を作成</button>
-  <button type="button" class="secondary" id="showActiveTab">参加中の大会</button>
-  <button type="button" class="secondary" id="showMyPageTab">マイページ</button>
+<div class="home-menu">
+  <button type="button" id="showJoinTab" class="home-menu-card">
+    <span class="home-menu-icon">⚔️</span>
+    <strong>大会に参加</strong>
+    <small>参加コードを入力して大会に参加</small>
+  </button>
+
+  <button type="button" id="showCreateTab" class="home-menu-card">
+    <span class="home-menu-icon">🏆</span>
+    <strong>大会を作成</strong>
+    <small>自分で大会を開催する</small>
+  </button>
+
+  <button type="button" id="showActiveTab" class="home-menu-card">
+    <span class="home-menu-icon">🎮</span>
+    <strong>参加中の大会</strong>
+    <small>参加している大会を確認</small>
+  </button>
+
+  <button type="button" id="showMyPageTab" class="home-menu-card">
+    <span class="home-menu-icon">👤</span>
+    <strong>マイページ</strong>
+    <small>過去の大会結果を確認</small>
+  </button>
+</div>
 </div>
 <div class="card" id="joinPane">
 <h2>大会に参加</h2>
