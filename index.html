@@ -40,7 +40,11 @@ button{
   padding:11px 14px;background:#c92e3b;
   color:white;font-weight:700;cursor:pointer;
 }
-button:hover{filter:brightness(1.15)}
+@media (hover:hover) and (pointer:fine){
+  button:hover{
+    filter:brightness(1.15);
+  }
+}
 button.secondary{
   background:#26364b;color:#dceaff;border-color:#45617f;
 }
