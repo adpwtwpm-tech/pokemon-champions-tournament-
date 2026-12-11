@@ -643,6 +643,7 @@ $("activeHomeBtn").onclick=()=>{
 $("myPageHomeBtn").onclick=()=>{
  $("myPagePane").classList.add("hidden");
  $("homeTop").classList.remove("hidden");
+ document.activeElement.blur();
 };
 
 $("showCreateTab").onclick=()=>{
