@@ -466,6 +466,7 @@ function listen(id){
  if(stopListen)stopListen();
  currentId=id;
  saveCurrentTournament(id);
+　$("homePane").classList.add("hidden");
  stopListen=onValue(ref(db,`tournaments/${id}`),snap=>{currentData=snap.val();if(currentData)render();else message("configMsg","大会データを読み込めません。",true)},err=>message("configMsg","読み込みエラー："+err.message,true));
 }
 async function connectFirebase(){
