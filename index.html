@@ -644,6 +644,10 @@ const winner=selectedWinner===""?"":selectedWinner;
  }
 });
 $("activeTournaments").addEventListener("click",e=>{
+$("homeBtn").onclick=()=>{
+ $("currentCard").classList.add("hidden");
+ $("homePane").classList.remove("hidden");
+};
  const button=e.target.closest("[data-open-tournament]");
  if(!button)return;
 
