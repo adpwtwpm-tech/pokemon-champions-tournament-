@@ -700,6 +700,22 @@ Object.keys(currentData.players||{}).forEach((id,i)=>{
   ${canRemove?`<button class="danger" data-remove-player="${id}">削除</button>`:""}
  </div>`;
 }).join("");
+  Object.keys(currentData.players||{}).forEach(async id=>{
+  try{
+    const snap=await get(ref(db,"profiles/"+id));
+    const profile=snap.val()||{};
+    const image=profile.image||"";
+
+    if(!/^data:image\/(png|jpeg|webp);base64,/.test(image))return;
+
+    const avatar=document.querySelector(`[data-profile-avatar="${id}"]`);
+    if(avatar){
+      avatar.outerHTML=`<img src="${image}" style="width:40px;height:40px;border-radius:50%;object-fit:cover;">`;
+    }
+  }catch(e){
+    console.log("プロフィール画像読み込みエラー",e);
+  }
+});
   if(currentData.ownerUid===uid){
   $("adminPane").innerHTML=`
   <h3>大会管理メニュー</h3>
