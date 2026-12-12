@@ -658,6 +658,16 @@ async function loadActiveTournaments(){
  }
 }
 　async function render(){
+ const profileSnaps=await Promise.all(
+  Object.keys(currentData.players||{}).map(id=>
+    get(ref(db,"profiles/"+id))
+  )
+);
+
+const profileMap={};
+Object.keys(currentData.players||{}).forEach((id,i)=>{
+  profileMap[id]=profileSnaps[i].val()||{};
+});
  if(!currentData)return;
  $("currentCard").classList.remove("hidden");
  $("currentName").textContent=currentData.name||"大会";
