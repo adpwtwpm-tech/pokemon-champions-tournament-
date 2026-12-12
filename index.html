@@ -657,7 +657,7 @@ async function loadActiveTournaments(){
   area.innerHTML='<p class="muted">読み込みエラー：'+safe(e.message)+'</p>';
  }
 }
-　async function render(){
+　function render(){
  if(!currentData)return;
  $("currentCard").classList.remove("hidden");
  $("currentName").textContent=currentData.name||"大会";
