@@ -678,16 +678,6 @@ $("matchesPane").innerHTML=myMatches.length?myMatches.map(m=>{
  }).join(""):"<p class='muted'>参加者が2人以上になると対戦表が表示されます。</p>";
  const rank=standings(currentData);
  $("rankingPane").innerHTML=`<p class="muted">勝利3ポイント・敗北0ポイント。未確定の試合は集計されません。</p>`+rank.map((p,i)=>{const pos=rank.findIndex(x=>x.points===p.points&&x.w===p.w&&x.l===p.l);const medal=pos===0?"first-place":pos===1?"second-place":pos===2?"third-place":"";return `<div class="rank ${medal}"><strong>${pos+1}位　${safe(p.name)}</strong><span>${p.points} pt　（${p.w}勝${p.l}敗）</span></div>`;}).join("");
- const profileSnaps=await Promise.all(
-  Object.keys(currentData.players||{}).map(id=>
-    get(ref(db,"profiles/"+id))
-  )
-);
-
-const profileMap={};
-Object.keys(currentData.players||{}).forEach((id,i)=>{
-  profileMap[id]=profileSnaps[i].val()||{};
-});
  const ps=Object.entries(currentData.players||{});
  const profileMap={};
  $("playersPane").innerHTML=ps.map(([id,p],i)=>{
