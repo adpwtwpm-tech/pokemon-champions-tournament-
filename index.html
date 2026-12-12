@@ -689,6 +689,7 @@ Object.keys(currentData.players||{}).forEach((id,i)=>{
   profileMap[id]=profileSnaps[i].val()||{};
 });
  const ps=Object.entries(currentData.players||{});
+ const profileMap={};
  $("playersPane").innerHTML=ps.map(([id,p],i)=>{
  const canRemove=currentData.ownerUid===uid && id!==currentData.ownerUid;
  const profile=profileMap[id]||{};
