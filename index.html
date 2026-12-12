@@ -692,8 +692,6 @@ Object.keys(currentData.players||{}).forEach((id,i)=>{
  const profileMap={};
  $("playersPane").innerHTML=ps.map(([id,p],i)=>{
  const canRemove=currentData.ownerUid===uid && id!==currentData.ownerUid;
- const profile=profileMap[id]||{};
- const hasImage=profile.image && /^data:image\/(png|jpeg|webp);base64,/.test(profile.image);
 
  return `<div class="rank">
   ${hasImage
