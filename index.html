@@ -498,6 +498,21 @@ async function loadMyTournaments(){
   area.innerHTML='<p class="muted">読み込みエラー：'+safe(e.message)+'</p>';
 }
 }
+async function saveProfile(){
+  try{
+    const bio=$("profileBio").value;
+    const image=$("profileImagePreview").querySelector("img")?.src || "";
+
+    await set(ref(db,"profiles/"+uid),{
+      bio:bio,
+      image:image
+    });
+
+    alert("プロフィールを保存しました。");
+  }catch(e){
+    alert("保存できませんでした："+e.message);
+  }
+}
 async function loadActiveTournaments(){
  const area=$("activeTournaments");
  area.innerHTML='<p class="muted">読み込み中...</p>';
