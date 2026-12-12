@@ -513,6 +513,24 @@ async function saveProfile(){
     alert("保存できませんでした："+e.message);
   }
 }
+async function loadProfile(){
+  try{
+    const snap=await get(ref(db,"profiles/"+uid));
+
+    if(!snap.exists())return;
+
+    const profile=snap.val();
+
+    $("profileBio").value=profile.bio||"";
+
+    if(profile.image){
+      $("profileImagePreview").innerHTML=
+        `<img src="${profile.image}" style="width:100px;height:100px;border-radius:50%;object-fit:cover;">`;
+    }
+  }catch(e){
+    console.log("プロフィール読み込みエラー",e);
+  }
+}
 $("saveProfileBtn").onclick=saveProfile;
 async function loadActiveTournaments(){
  const area=$("activeTournaments");
