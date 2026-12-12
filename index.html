@@ -777,7 +777,7 @@ async function connectFirebase(){
   console.error("Firebase接続エラー:",e);
   message("configMsg","接続できませんでした："+e.message,true);
  }
-console.log("connectFirebaseを開始します");
+alert("connectFirebaseを開始します");
 connectFirebase();
 $("createBtn").onclick=async()=>{
  try{
