@@ -743,6 +743,19 @@ $("showMyPageTab").onclick=()=>{
 
  loadMyTournaments();
 };
+$("profileImageInput").onchange=e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+
+  const reader=new FileReader();
+
+  reader.onload=()=>{
+    $("profileImagePreview").innerHTML=
+      `<img src="${reader.result}" style="width:100px;height:100px;border-radius:50%;object-fit:cover;">`;
+  };
+
+  reader.readAsDataURL(file);
+};
 $("showActiveTab").onclick=()=>{
  $("homeTop").classList.add("hidden");
  $("activePane").classList.remove("hidden");
