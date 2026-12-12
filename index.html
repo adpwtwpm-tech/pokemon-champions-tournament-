@@ -694,10 +694,7 @@ Object.keys(currentData.players||{}).forEach((id,i)=>{
  const canRemove=currentData.ownerUid===uid && id!==currentData.ownerUid;
 
  return `<div class="rank">
-  ${hasImage
-    ? `<img src="${profile.image}" style="width:40px;height:40px;border-radius:50%;object-fit:cover;">`
-    : `<span style="width:40px;height:40px;border-radius:50%;background:#444;display:inline-flex;align-items:center;justify-content:center;">?</span>`
-  }
+  <span data-profile-avatar="${id}" style="width:40px;height:40px;border-radius:50%;background:#444;display:inline-flex;align-items:center;justify-content:center;">?</span>
   <span>${i+1}. ${safe(p.name)}</span>
   <span class="pill">${id===currentData.ownerUid?"主催者":"参加者"}</span>
   ${canRemove?`<button class="danger" data-remove-player="${id}">削除</button>`:""}
