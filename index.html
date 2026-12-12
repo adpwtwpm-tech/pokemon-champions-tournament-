@@ -773,8 +773,10 @@ async function connectFirebase(){
 
   $("appArea").classList.remove("hidden");
   $("loadingScreen").classList.add("hidden");
- }catch(e){message("configMsg","接続できませんでした："+e.message,true)}
-}
+  }catch(e){
+  console.error("Firebase接続エラー:",e);
+  message("configMsg","接続できませんでした："+e.message,true);
+ }
 connectFirebase();
 $("createBtn").onclick=async()=>{
  try{
