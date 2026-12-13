@@ -643,7 +643,6 @@ async function loadProfile(){
 $("saveProfileBtn").onclick=saveProfile;
 $("playersPane").addEventListener("click",async e=>{
   const avatar=e.target.closest("[data-open-profile]");
-  console.log("プロフィールを開く対象:",avatar?.dataset.openProfile);
   if(!avatar)return;
 
   const id=avatar.dataset.openProfile;
@@ -653,6 +652,18 @@ $("playersPane").addEventListener("click",async e=>{
     const profile=snap.val()||{};
     const player=currentData.players[id];
 
+    const allSnap=await get(ref(db,"tournaments"));
+    const allData=allSnap.val()||{};
+
+    const achievements=Object.entries(allData)
+      .filter(([tid,data])=>data.achievements?.[id])
+      .map(([tid,data])=>({
+        ...data.achievements[id],
+        tournamentId:tid
+      }));
+
+    const selected=profile.displayAchievements||[];
+
     $("publicProfileName").textContent=player?.name||"参加者";
     $("publicProfileBio").textContent=profile.bio||"自己紹介はありません。";
 
@@ -660,6 +671,56 @@ $("playersPane").addEventListener("click",async e=>{
     image.style.backgroundImage=profile.image
       ?`url("${profile.image}")`
       :"none";
+
+    $("publicProfileAchievements").innerHTML=
+      achievements.filter(a=>selected.includes(a.tournamentId))
+      .map(a=>`
+        <div class="rank">
+          <strong>${safe(a.tournamentName)}</strong>
+          <span>${a.rank===1?"🥇":a.rank===2?"🥈":"🥉"} ${a.rank}位</span>
+        </div>
+      `).join("")||'<p class="muted">表示中の実績はありません。</p>';
+
+    const settings=$("profileAchievementSettings");
+    settings.classList.toggle("hidden",id!==uid);
+
+    if(id===uid){
+      $("achievementChoices").innerHTML=achievements.map(a=>`
+        <label style="display:block;margin:8px 0;">
+          <input type="checkbox"
+            data-achievement-id="${a.tournamentId}"
+            ${selected.includes(a.tournamentId)?"checked":""}>
+          ${a.rank===1?"🥇":a.rank===2?"🥈":"🥉"}
+          ${safe(a.tournamentName)} ${a.rank}位
+        </label>
+      `).join("")||'<p class="muted">獲得した実績はありません。</p>';
+
+      $("saveAchievementsBtn").onclick=async()=>{
+        const choices=[
+          ...$("achievementChoices").querySelectorAll(
+            "[data-achievement-id]:checked"
+          )
+        ].map(el=>el.dataset.achievementId);
+
+        try{
+          await update(ref(db,"profiles/"+uid),{
+            displayAchievements:choices
+          });
+          alert("実績の表示設定を保存しました。");
+
+          $("publicProfileAchievements").innerHTML=
+            achievements.filter(a=>choices.includes(a.tournamentId))
+            .map(a=>`
+              <div class="rank">
+                <strong>${safe(a.tournamentName)}</strong>
+                <span>${a.rank===1?"🥇":a.rank===2?"🥈":"🥉"} ${a.rank}位</span>
+              </div>
+            `).join("")||'<p class="muted">表示中の実績はありません。</p>';
+        }catch(err){
+          alert("保存できませんでした："+err.message);
+        }
+      };
+    }
 
     $("publicProfileModal").classList.remove("hidden");
     $("publicProfileModal").style.display="flex";
