@@ -591,6 +591,18 @@ async function loadMyTournaments(){
     <span class="pill">${data.ended?"終了済み":"開催中"}</span>
    </div>`;
   }).join("");
+   const achievements=list
+    .filter(({data})=>data.ended && data.achievements?.[uid])
+    .map(({data})=>data.achievements[uid]);
+
+  $("myAchievements").innerHTML=achievements.length
+    ? achievements.map(a=>`
+      <div class="rank">
+        <strong>${safe(a.tournamentName)}</strong>
+        <span>${a.rank===1?"🥇":a.rank===2?"🥈":"🥉"} ${a.rank}位</span>
+      </div>
+    `).join("")
+    : '<p class="muted">実績はまだありません。</p>';
  }catch(e){
   area.innerHTML='<p class="muted">読み込みエラー：'+safe(e.message)+'</p>';
 }
