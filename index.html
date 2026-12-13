@@ -613,6 +613,19 @@ async function loadMyTournaments(){
       </div>
     `).join("")
     : '<p class="muted">実績はまだありません。</p>';
+     const profileSnap=await get(ref(db,"profiles/"+uid));
+  const profile=profileSnap.val()||{};
+  const selected=profile.displayAchievements||[];
+
+  $("achievementChoices").innerHTML=achievements.map(a=>`
+    <label style="display:block;margin:8px 0;">
+      <input type="checkbox"
+        data-achievement-id="${a.tournamentId}"
+        ${selected.includes(a.tournamentId)?"checked":""}>
+      ${a.rank===1?"🥇":a.rank===2?"🥈":"🥉"}
+      ${safe(a.tournamentName)} ${a.rank}位
+    </label>
+  `).join("")||'<p class="muted">選択できる実績はありません。</p>';
  }catch(e){
   area.innerHTML='<p class="muted">読み込みエラー：'+safe(e.message)+'</p>';
 }
