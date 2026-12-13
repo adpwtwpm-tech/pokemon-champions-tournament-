@@ -664,6 +664,23 @@ async function loadProfile(){
   }
 }
 $("saveProfileBtn").onclick=saveProfile;
+$("saveAchievementsBtn").onclick=async()=>{
+  const choices=[
+    ...$("achievementChoices").querySelectorAll(
+      "[data-achievement-id]:checked"
+    )
+  ].map(el=>el.dataset.achievementId);
+
+  try{
+    await update(ref(db,"profiles/"+uid),{
+      displayAchievements:choices
+    });
+
+    alert("実績の表示設定を保存しました。");
+  }catch(e){
+    alert("保存できませんでした："+e.message);
+  }
+};
 $("playersPane").addEventListener("click",async e=>{
   const avatar=e.target.closest("[data-open-profile]");
   if(!avatar)return;
