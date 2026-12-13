@@ -642,6 +642,7 @@ $("playersPane").addEventListener("click",async e=>{
       ?`url("${profile.image}")`
       :"none";
 
+    $("publicProfileModal").classList.remove("hidden");
     $("publicProfileModal").style.display="flex";
 
   }catch(e){
