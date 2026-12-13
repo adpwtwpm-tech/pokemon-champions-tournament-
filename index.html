@@ -690,6 +690,27 @@ $("matchesPane").innerHTML=myMatches.length?myMatches.map(m=>{
   ${canRemove?`<button class="danger" data-remove-player="${id}">削除</button>`:""}
  </div>`;
 }).join("");
+ps.forEach(([id,p])=>{
+  get(ref(db,"profiles/"+id)).then(snap=>{
+    const profile=snap.val()||{};
+    const image=profile.image||"";
+
+    if(!image.startsWith("data:image/"))return;
+
+    const avatar=$("playersPane").querySelector(
+      `[data-profile-avatar="${id}"]`
+    );
+
+    if(!avatar)return;
+
+    avatar.innerHTML="";
+    avatar.style.backgroundImage=`url("${image}")`;
+    avatar.style.backgroundSize="cover";
+    avatar.style.backgroundPosition="center";
+  }).catch(e=>{
+    console.log("プロフィール画像読み込みエラー",e);
+  });
+});
   if(currentData.ownerUid===uid){
   $("adminPane").innerHTML=`
   <h3>大会管理メニュー</h3>
