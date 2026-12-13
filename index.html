@@ -629,7 +629,6 @@ $("playersPane").addEventListener("click",async e=>{
   if(!avatar)return;
 
   const id=avatar.dataset.openProfile;
-  alert("クリックされたUID："+id);
 
   try{
     const snap=await get(ref(db,"profiles/"+id));
