@@ -652,6 +652,7 @@ $("playersPane").addEventListener("click",async e=>{
 
 $("closePublicProfile").onclick=()=>{
   $("publicProfileModal").style.display="none";
+  $("publicProfileModal").classList.add("hidden");
 };
 async function loadActiveTournaments(){
  const area=$("activeTournaments");
