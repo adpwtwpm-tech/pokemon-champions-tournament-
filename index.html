@@ -1008,10 +1008,30 @@ $("adminPane").addEventListener("click",async e=>{
  if(!confirm("本当に大会を終了しますか？"))return;
 
  try{
-  await update(ref(db,`tournaments/${currentId}`),{
-   ended:true,
-   endedAt:Date.now()
-  });
+  const achievements={};
+const players=Object.keys(currentData.players||{});
+const ranking=standings(currentData);
+
+players.forEach(playerId=>{
+  const rank=currentData.format==="league"
+    ? ranking.findIndex(p=>p.id===playerId)+1
+    : tournamentRank(currentData,playerId);
+
+  if(rank>=1 && rank<=3){
+    achievements[playerId]={
+      tournamentId:currentId,
+      tournamentName:currentData.name||"名称未設定",
+      rank:rank,
+      createdAt:Date.now()
+    };
+  }
+});
+
+await update(ref(db,`tournaments/${currentId}`),{
+  ended:true,
+  endedAt:Date.now(),
+  achievements:achievements
+});
   alert("大会を終了しました。");
  }catch(err){
   alert("終了できませんでした："+err.message);
