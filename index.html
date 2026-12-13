@@ -625,6 +625,7 @@ async function loadProfile(){
 $("saveProfileBtn").onclick=saveProfile;
 $("playersPane").addEventListener("click",async e=>{
   const avatar=e.target.closest("[data-open-profile]");
+  console.log("プロフィールを開く対象:",avatar?.dataset.openProfile);
   if(!avatar)return;
 
   const id=avatar.dataset.openProfile;
