@@ -623,6 +623,35 @@ async function loadProfile(){
   }
 }
 $("saveProfileBtn").onclick=saveProfile;
+$("playersPane").addEventListener("click",async e=>{
+  const avatar=e.target.closest("[data-open-profile]");
+  if(!avatar)return;
+
+  const id=avatar.dataset.openProfile;
+
+  try{
+    const snap=await get(ref(db,"profiles/"+id));
+    const profile=snap.val()||{};
+    const player=currentData.players[id];
+
+    $("publicProfileName").textContent=player?.name||"参加者";
+    $("publicProfileBio").textContent=profile.bio||"自己紹介はありません。";
+
+    const image=$("publicProfileImage");
+    image.style.backgroundImage=profile.image
+      ?`url("${profile.image}")`
+      :"none";
+
+    $("publicProfileModal").style.display="flex";
+
+  }catch(e){
+    alert("プロフィールを読み込めませんでした："+e.message);
+  }
+});
+
+$("closePublicProfile").onclick=()=>{
+  $("publicProfileModal").style.display="none";
+};
 async function loadActiveTournaments(){
  const area=$("activeTournaments");
  area.innerHTML='<p class="muted">読み込み中...</p>';
